@@ -166,10 +166,11 @@
         <h2 class="t-heading section-title">Select a date</h2>
         ${dateStrip('Select a date')}
         <h2 class="t-heading section-title">Select a time</h2>
+        <p class="t-small muted time-legend"><span class="chip-note" aria-hidden="true">Booked</span>Grey times are already taken by other players.</p>
         <div class="time-grid" role="group" aria-label="Select a time">
           ${hours.map((h) => {
             const taken = isTaken(c.id, state.day, h);
-            return `<button class="chip" data-action="hour" data-hour="${h}" aria-pressed="${state.hour === h}" ${taken ? 'disabled aria-label="' + fmtHour(h) + ', taken"' : ''}>${fmtHour(h)}</button>`;
+            return `<button class="chip" data-action="hour" data-hour="${h}" aria-pressed="${state.hour === h}" ${taken ? 'disabled aria-label="' + fmtHour(h) + ', already booked"' : ''}>${fmtHour(h)}${taken ? '<span class="chip-note">Booked</span>' : ''}</button>`;
           }).join('')}
         </div>
       </div>
@@ -201,9 +202,9 @@
         <div class="input-wrap ${state.phoneError ? 'invalid' : ''}">
           ${icon.phone}
           <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0750 123 4567" value="${esc(state.phone)}"
-            aria-invalid="${state.phoneError}" ${state.phoneError ? 'aria-describedby="phone-error"' : ''}>
+            aria-invalid="${state.phoneError}" aria-describedby="${state.phoneError ? 'phone-error' : 'phone-hint'}">
         </div>
-        ${state.phoneError ? `<p class="field-error" id="phone-error" role="alert">${icon.alert}Use 11 digits, like 0750 123 4567</p>` : ''}
+        ${state.phoneError ? `<p class="field-error" id="phone-error" role="alert">${icon.alert}Use 11 digits, like 0750 123 4567</p>` : '<p class="t-small muted field-hint" id="phone-hint">11 digits, like 0750 123 4567</p>'}
         <div class="switch-row">
           <span class="t-body" id="remind-label">Remind me 1 hour before</span>
           <button class="switch" role="switch" aria-checked="${state.remind}" aria-labelledby="remind-label" data-action="remind"></button>

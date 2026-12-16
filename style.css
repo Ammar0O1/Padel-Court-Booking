@@ -115,7 +115,7 @@ h1:focus, h2:focus { outline: none; }
 }
 .top-bar.brand { height: 64px; background: var(--white); }
 .back-btn {
-  width: 40px; height: 40px;
+  width: 44px; height: 44px;
   border-radius: 12px;
   background: var(--white);
   border: 1px solid var(--line);
@@ -252,7 +252,9 @@ h1:focus, h2:focus { outline: none; }
 .section-title { margin: 16px 0 8px; }
 
 .time-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
-.time-grid .chip { width: 100%; }
+.time-grid .chip { width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.chip-note { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; background: #E4E7EC; color: #475467; }
+.time-legend { display: flex; align-items: center; gap: 8px; margin: -4px 0 8px; }
 
 .total { flex: 0 0 138px; display: flex; flex-direction: column; }
 .total .amount { font-size: 20px; line-height: 28px; font-weight: 600; }
